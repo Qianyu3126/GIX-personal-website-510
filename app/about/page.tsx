@@ -4,52 +4,73 @@ import Link from 'next/link';
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800">
-      {/* Header */}
-      <header className="border-b border-slate-700 bg-slate-900/50 backdrop-blur">
-        <nav className="mx-auto max-w-4xl px-6 py-8">
-          <Link href="/" className="text-slate-300 hover:text-white transition">
-            ← Back Home
+    <main className="min-h-screen bg-[#f5f3ef] text-zinc-900">
+      {/* Top Navigation */}
+      <header className="px-12 py-8">
+        <nav className="mx-auto max-w-[1400px] flex justify-between items-center">
+          <Link href="/" className="text-sm font-semibold tracking-wider">
+            QIANYU YANG
           </Link>
+          <div className="flex gap-12 text-sm tracking-wider">
+            <Link href="/" className="hover:opacity-60 transition">
+              PROJECTS
+            </Link>
+            <Link href="/about" className="hover:opacity-60 transition opacity-60">
+              ABOUT
+            </Link>
+            <a
+              href="https://1drv.ms/b/c/e2a5ef010afefeb7/IQDsUo5-mUPYTpLStbA5BEslAaCGfHtH_BkUGvYdEqZ3NEk?e=Eg4xzm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:opacity-60 transition"
+            >
+              RESUME
+            </a>
+          </div>
         </nav>
       </header>
 
       {/* Content */}
-      <section className="mx-auto max-w-4xl px-6 py-12">
-        <h1 className="text-5xl font-bold text-white mb-8">About</h1>
+      <section className="px-12 py-24">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="font-serif text-5xl md:text-6xl mb-12 leading-tight">
+            About
+          </h1>
 
-        <div className="space-y-6 text-lg text-slate-300 leading-relaxed">
-          <p>
-            Hi, I'm QianYu Yang, a designer passionate about creating meaningful experiences
-            through narrative and technology.
-          </p>
+          <div className="space-y-6 text-lg leading-relaxed text-zinc-700">
+            <p>
+              Hi, I'm Qianyu Yang — a designer working at the intersection of
+              narrative, space, and technology.
+            </p>
 
-          <p>
-            My work spans across multiple disciplines including exhibition design, user research,
-            interactive design, and emerging technologies like AR and game design. I believe in
-            the power of thoughtful design to shape how people interact with the world.
-          </p>
+            <p>
+              My practice spans exhibition design, user research, AR, and game
+              design. I'm interested in how thoughtful design can shape the way
+              people experience ideas — through story, through space, through
+              interaction.
+            </p>
 
-          <p>
-            Currently, I'm exploring the intersection of physical and digital design, creating
-            immersive experiences that challenge conventional thinking and push creative boundaries.
-          </p>
+            <p>
+              Currently exploring how physical and digital design can come
+              together to create immersive, meaningful experiences.
+            </p>
+          </div>
 
-          <div className="mt-12 pt-8 border-t border-slate-700">
-            <h2 className="text-2xl font-bold text-white mb-4">Skills</h2>
-            <div className="grid grid-cols-2 gap-4">
+          <div className="mt-20 pt-12 border-t border-zinc-300">
+            <h2 className="font-serif text-2xl mb-6">Skills</h2>
+            <div className="grid grid-cols-2 gap-8 text-zinc-700">
               <div>
-                <h3 className="font-semibold text-white mb-2">Design</h3>
-                <ul className="space-y-1 text-slate-400">
+                <h3 className="text-sm font-semibold tracking-wider mb-3 text-zinc-900">DESIGN</h3>
+                <ul className="space-y-2">
                   <li>Exhibition Design</li>
                   <li>Interaction Design</li>
                   <li>User Research</li>
-                  <li>AR/VR Design</li>
+                  <li>AR / Game Design</li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-2">Tools</h3>
-                <ul className="space-y-1 text-slate-400">
+                <h3 className="text-sm font-semibold tracking-wider mb-3 text-zinc-900">TOOLS</h3>
+                <ul className="space-y-2">
                   <li>Figma</li>
                   <li>Framer</li>
                   <li>Adobe Suite</li>
@@ -58,19 +79,19 @@ export default function About() {
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-700">
-          <h2 className="text-2xl font-bold text-white mb-4">Get in Touch</h2>
-          <p className="text-slate-300 mb-4">
-            Interested in collaboration or have questions? Feel free to reach out.
-          </p>
-          <a
-            href="mailto:contact@example.com"
-            className="inline-block px-6 py-3 bg-slate-700 text-white rounded-lg hover:bg-slate-600 transition"
-          >
-            Contact Me
-          </a>
+          <div className="mt-20 pt-12 border-t border-zinc-300">
+            <h2 className="font-serif text-2xl mb-4">Get in Touch</h2>
+            <p className="text-zinc-700 mb-6">
+              For collaboration or inquiries, feel free to reach out.
+            </p>
+            <a
+              href="mailto:loomie2014@gmail.com"
+              className="inline-block text-sm font-semibold tracking-wider underline underline-offset-4 hover:opacity-60 transition"
+            >
+              CONTACT ME
+            </a>
+          </div>
         </div>
       </section>
     </main>

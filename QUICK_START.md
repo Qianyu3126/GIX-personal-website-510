@@ -1,57 +1,60 @@
-# 快速开始指南
+# Quick Start Guide
 
-## 🚀 5 分钟快速启动
+## 5-Minute Setup
 
-### 1️⃣ 启动 MongoDB
+### 1. Start MongoDB
 
-**方式 A：使用 Docker（最简单）**
+**Option A: Docker (easiest)**
 ```bash
 docker run -d -p 27017:27017 --name mongodb mongo
 ```
 
-**方式 B：本地安装**
-如果已安装 MongoDB，直接运行：
+**Option B: Local install**
+If MongoDB is already installed:
 ```bash
 mongod
 ```
 
-### 2️⃣ 启动开发服务器
+**Option C: Skip database**
+The project also supports local JSON file storage out of the box (see `data/projects.json`). No setup required.
+
+### 2. Start the Dev Server
 
 ```bash
 npm run dev
 ```
 
-服务器会在 `http://localhost:3000` 启动
+The server will start at `http://localhost:3000`
 
-### 3️⃣ 初始化数据库
+### 3. Initialize the Database
 
-打开浏览器，访问任意一个初始化方式：
+Pick one of the following:
 
-**方式 A：访问 API（最快）**
+**Option A: API endpoint (fastest)**
 ```
 http://localhost:3000/api/init
 ```
-点击后会自动初始化数据库。或使用 curl：
+Or use curl:
 ```bash
 curl -X POST http://localhost:3000/api/init
 ```
 
-**方式 B：使用 npm 脚本**
+**Option B: npm script**
 ```bash
 npm run seed
 ```
 
-### 4️⃣ 浏览网站
+### 4. Browse the Site
 
-访问 `http://localhost:3000` 查看你的作品集！
+Visit `http://localhost:3000` to view your portfolio.
 
 ---
 
-## 📝 添加项目图片
+## Adding Project Images
 
-现在所有项目都已添加到数据库中。你可以通过以下方式添加图片：
+After initialization, all projects are in the database. Add images via:
 
-### 方式 1：使用 curl 更新
+### Method 1: curl Update
 
 ```bash
 curl -X PUT http://localhost:3000/api/projects/01 \
@@ -61,32 +64,36 @@ curl -X PUT http://localhost:3000/api/projects/01 \
   }'
 ```
 
-将 `01` 替换为其他项目编号 (02-07)，`https://your-image-url.com/image1.jpg` 替换为你的图片 URL。
+Replace `01` with another project number (02-07), and `https://your-image-url.com/image1.jpg` with your image URL.
 
-### 方式 2：使用 Postman 或其他 API 工具
+### Method 2: Postman or Other API Tools
 
-- 方法：PUT
-- URL：`http://localhost:3000/api/projects/{id}`
-- Body（JSON）：
+- Method: PUT
+- URL: `http://localhost:3000/api/projects/{id}`
+- Body (JSON):
 ```json
 {
   "image": "https://your-image-url.com/image.jpg",
-  "content": "项目详细描述（可选）"
+  "content": "Detailed project description (optional)"
 }
 ```
 
-### 方式 3：在 MongoDB Compass 中直接编辑
+### Method 3: Edit JSON Directly
 
-1. 下载 [MongoDB Compass](https://www.mongodb.com/products/compass)
-2. 连接到 `mongodb://localhost:27017`
-3. 找到 `portfolio` 数据库 → `projects` 集合
-4. 点击编辑每个项目的 `image` 字段
+Open `data/projects.json` and update the `image` field for each project.
+
+### Method 4: MongoDB Compass
+
+1. Download [MongoDB Compass](https://www.mongodb.com/products/compass)
+2. Connect to `mongodb://localhost:27017`
+3. Open the `portfolio` database → `projects` collection
+4. Edit the `image` field for each project
 
 ---
 
-## 📁 项目编号对应
+## Project Numbering
 
-| 编号 | 项目名称 |
+| ID | Project Name |
 |------|--------|
 | 01 | RESONANCE THROUGH MOTION |
 | 02 | COSMIC ARENA |
@@ -98,75 +105,75 @@ curl -X PUT http://localhost:3000/api/projects/01 \
 
 ---
 
-## 🌐 部署到 Vercel（可选）
+## Deploy to Vercel (Optional)
 
-### 准备工作
+### Preparation
 
-1. 推送代码到 GitHub：
+1. Push your code to GitHub:
 ```bash
 git add .
 git commit -m "Initial portfolio setup"
 git push origin main
 ```
 
-2. 访问 [vercel.com](https://vercel.com) 并登录
+2. Visit [vercel.com](https://vercel.com) and sign in
 
-3. 点击 "New Project" → 选择你的 GitHub 仓库
+3. Click "New Project" and select your GitHub repository
 
-4. 在 Environment Variables 中添加：
+4. Add an Environment Variable:
 ```
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/portfolio
 ```
 
-5. 点击 Deploy
+5. Click Deploy
 
-### 配置 MongoDB Atlas（云数据库）
+### Configure MongoDB Atlas (Cloud Database)
 
-如果你想用云数据库而不是本地 MongoDB：
+To use a cloud database instead of local MongoDB:
 
-1. 访问 [mongodb.com/cloud](https://www.mongodb.com/cloud)
-2. 创建账户并创建免费集群
-3. 获取连接字符串，格式如下：
+1. Visit [mongodb.com/cloud](https://www.mongodb.com/cloud)
+2. Create a free account and cluster
+3. Get the connection string, formatted like:
 ```
 mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/portfolio
 ```
-4. 更新 `.env.local` 中的 `MONGODB_URI`
+4. Update `MONGODB_URI` in `.env.local`
 
 ---
 
-## 🛠️ 常用命令
+## Common Commands
 
 ```bash
-# 启动开发服务器
+# Start dev server
 npm run dev
 
-# 生产构建
+# Production build
 npm run build
 npm start
 
-# 初始化数据库
+# Initialize database
 npm run seed
 
-# 检查代码
+# Lint
 npm run lint
 ```
 
 ---
 
-## 📞 需要帮助？
+## Need Help?
 
-- 查看完整的 [SETUP.md](./SETUP.md) 文档
-- 检查 `.env.local` 中的 MongoDB 连接字符串
-- 确保 MongoDB 服务正在运行
+- See the full [SETUP.md](./SETUP.md) documentation
+- Check the MongoDB connection string in `.env.local`
+- Make sure MongoDB is running
 
 ---
 
-## ✨ 接下来该做什么？
+## Next Steps
 
-1. ✅ 为每个项目添加图片 URL
-2. ✅ 在 About 页面更新你的个人信息
-3. ✅ 更新联系方式邮箱
-4. ✅ 部署到 Vercel
-5. ✅ 自定义样式和主题（编辑 Tailwind CSS）
+1. Add image URLs for each project
+2. Update About page content
+3. Update contact email
+4. Deploy to Vercel
+5. Customize styling and theme (edit Tailwind CSS)
 
-祝你的作品集网站成功发布！🎉
+Good luck with your portfolio launch!

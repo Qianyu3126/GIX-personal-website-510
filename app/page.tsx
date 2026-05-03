@@ -2,43 +2,45 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { IProject } from '@/lib/models/Project';
+import { Project } from '@/lib/filedb';
 
 export default function Home() {
-  const [projects, setProjects] = useState<IProject[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchProjects();
+    fetch('/api/projects')
+      .then((res) => res.json())
+      .then((data) => {
+        setProjects(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error(err);
+        setLoading(false);
+      });
   }, []);
 
-  const fetchProjects = async () => {
-    try {
-      const res = await fetch('/api/projects');
-      const data = await res.json();
-      setProjects(data);
-    } catch (error) {
-      console.error('Failed to fetch projects:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800">
-      {/* Header */}
-      <header className="border-b border-slate-700 bg-slate-900/50 backdrop-blur">
-        <nav className="mx-auto max-w-7xl px-6 py-8 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-white">QianYu Yang</h1>
-          <div className="flex gap-8">
-            <Link href="/about" className="text-slate-300 hover:text-white transition">
+    <main className="min-h-screen bg-[#f5f3ef] text-zinc-900">
+      {/* Top Navigation */}
+      <header className="px-12 py-8">
+        <nav className="mx-auto max-w-[1400px] flex justify-between items-center">
+          <Link href="/" className="text-sm font-semibold tracking-wider">
+            QIANYU YANG
+          </Link>
+          <div className="flex gap-12 text-sm tracking-wider">
+            <Link href="/" className="hover:opacity-60 transition">
+              PROJECTS
+            </Link>
+            <Link href="/about" className="hover:opacity-60 transition">
               ABOUT
             </Link>
             <a
               href="https://1drv.ms/b/c/e2a5ef010afefeb7/IQDsUo5-mUPYTpLStbA5BEslAaCGfHtH_BkUGvYdEqZ3NEk?e=Eg4xzm"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-300 hover:text-white transition"
+              className="hover:opacity-60 transition"
             >
               RESUME
             </a>
@@ -47,44 +49,43 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="mx-auto max-w-7xl px-6 py-20 text-center">
-        <h2 className="text-5xl font-bold text-white mb-4">
-          Designing Futures Through Narrative and Technology
-        </h2>
-        <p className="text-xl text-slate-300">April 2026</p>
+      <section className="px-12 py-32">
+        <h1 className="font-serif text-center text-5xl md:text-6xl lg:text-7xl leading-tight max-w-[1200px] mx-auto">
+          <span className="text-zinc-900">Designing Futures</span>{' '}
+          <span className="text-zinc-400">Through Narrative and Technology</span>
+        </h1>
       </section>
 
-      {/* Projects Grid */}
-      <section className="mx-auto max-w-7xl px-6 pb-20">
+      {/* Selected Projects Header */}
+      <section className="px-12 mt-16">
+        <div className="mx-auto max-w-[1400px] flex justify-between items-end mb-10">
+          <h2 className="text-lg font-medium">Selected projects</h2>
+          <span className="text-sm text-zinc-500">'23 - Present</span>
+        </div>
+
+        {/* Projects Grid */}
         {loading ? (
-          <div className="text-center text-slate-300">Loading projects...</div>
+          <div className="text-center py-20 text-zinc-500">Loading...</div>
         ) : (
-          <div className="space-y-12">
-            {projects.map((project, index) => (
-              <Link key={project.id} href={`/projects/${project.id}`}>
-                <div className="group cursor-pointer">
-                  <div className="mb-4 flex items-center gap-4">
-                    <span className="text-sm font-mono text-slate-400">{String(index + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3 className="text-2xl font-bold text-white group-hover:text-slate-300 transition">
-                        {project.title}
-                      </h3>
-                      <p className="text-slate-400">{project.year}</p>
-                    </div>
-                  </div>
-                  {project.image && (
-                    <div className="overflow-hidden rounded-lg bg-slate-700 aspect-video">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                      />
+          <div className="mx-auto max-w-[1400px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-32">
+            {projects.map((project) => (
+              <Link key={project.id} href={`/projects/${project.id}`} className="group">
+                <div className="aspect-[4/3] overflow-hidden rounded-lg bg-zinc-200 mb-4">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-zinc-400 text-sm">
+                      [ Image Placeholder ]
                     </div>
                   )}
-                  <p className="mt-4 text-slate-300 group-hover:text-white transition">
-                    {project.description}
-                  </p>
                 </div>
+                <p className="text-sm font-medium tracking-wide">
+                  {project.id} {project.title}
+                </p>
               </Link>
             ))}
           </div>

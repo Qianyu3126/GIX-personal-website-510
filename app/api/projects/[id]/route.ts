@@ -1,5 +1,4 @@
-import { connectDB } from '@/lib/db';
-import Project from '@/lib/models/Project';
+import { getProjectById, updateProject, deleteProject } from '@/lib/filedb';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
@@ -7,8 +6,7 @@ export async function GET(
   { params }: { params: { id: string } }
 ) {
   try {
-    await connectDB();
-    const project = await Project.findOne({ id: params.id });
+    const project = await getProjectById(params.id);
 
     if (!project) {
       return NextResponse.json({ error: 'Project not found' }, { status: 404 });
@@ -25,9 +23,8 @@ export async function PUT(
   { params }: { params: { id: string } }
 ) {
   try {
-    await connectDB();
     const body = await request.json();
-    const project = await Project.findOneAndUpdate({ id: params.id }, body, { new: true });
+    const project = await updateProject(params.id, body);
 
     if (!project) {
       return NextResponse.json({ error: 'Project not found' }, { status: 404 });
@@ -44,10 +41,9 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
-    await connectDB();
-    const project = await Project.findOneAndDelete({ id: params.id });
+    const deleted = await deleteProject(params.id);
 
-    if (!project) {
+    if (!deleted) {
       return NextResponse.json({ error: 'Project not found' }, { status: 404 });
     }
 

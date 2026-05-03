@@ -1,199 +1,202 @@
 # Portfolio Website Setup Guide
 
-这是 QianYu Yang 个人作品集网站的完整代码版本，使用 Next.js + React + MongoDB 构建。
+A code version of Qianyu Yang's portfolio site, built with Next.js + React + MongoDB.
 
-## 项目结构
+## Project Structure
 
 ```
 ├── app/
-│   ├── api/               # API 路由（后端）
+│   ├── api/               # API routes (backend)
 │   │   └── projects/
-│   ├── projects/          # 项目详情页面
-│   ├── about/             # About 页面
-│   ├── page.tsx           # 主页
-│   └── layout.tsx         # 根布局
+│   ├── projects/          # Project detail pages
+│   ├── about/             # About page
+│   ├── page.tsx           # Home page
+│   └── layout.tsx         # Root layout
 ├── lib/
-│   ├── db.ts             # 数据库连接
+│   ├── db.ts              # Database connection
+│   ├── filedb.ts          # Local JSON file storage
 │   └── models/
-│       └── Project.ts    # 项目数据模型
+│       └── Project.ts     # Project data model
+├── data/
+│   └── projects.json      # Local data store
 ├── scripts/
-│   └── seed.ts           # 初始化数据脚本
-└── .env.local            # 环境变量
+│   └── seed.ts            # Database seeding script
+└── .env.local             # Environment variables
 ```
 
-## 所需软件
+## Requirements
 
 - Node.js 18+
-- MongoDB（本地或 Atlas）
+- MongoDB (local or Atlas) — optional, since the project also supports local JSON storage
 
-## 安装步骤
+## Installation
 
-### 1. 环境配置
+### 1. Environment Configuration
 
-创建 `.env.local` 文件（已提供示例）：
+Create a `.env.local` file (see `.env.local.example`):
 
-**本地 MongoDB：**
+**Local MongoDB:**
 ```
 MONGODB_URI=mongodb://localhost:27017/portfolio
 ```
 
-**MongoDB Atlas（云）：**
+**MongoDB Atlas (cloud):**
 ```
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/portfolio
 ```
 
-### 2. 启动本地 MongoDB（如果使用本地数据库）
+### 2. Start Local MongoDB (if using a local database)
 
 ```bash
-# Windows - 使用 MongoDB Community Edition
+# Windows - MongoDB Community Edition
 mongod
 
-# 或使用 Docker
+# Or use Docker
 docker run -d -p 27017:27017 --name mongodb mongo
 ```
 
-### 3. 初始化数据库
+### 3. Initialize the Database
 
-选择其中一种方式：
+Choose one of the following:
 
-**方式 A：使用 npm 脚本**
+**Option A: npm script**
 ```bash
 npm run seed
 ```
 
-**方式 B：访问初始化 API**
-启动开发服务器后，访问：
+**Option B: API endpoint**
+After starting the dev server, visit:
 ```
 http://localhost:3000/api/init
 ```
 
-## 运行项目
+## Run the Project
 
-### 开发环境
+### Development
 
 ```bash
 npm run dev
 ```
 
-访问 `http://localhost:3000`
+Visit `http://localhost:3000`
 
-### 生产构建
+### Production Build
 
 ```bash
 npm run build
 npm run start
 ```
 
-## 部署
+## Deployment
 
-### Vercel（推荐）
+### Vercel (Recommended)
 
-1. 推送项目到 GitHub
-2. 访问 [vercel.com](https://vercel.com)
-3. 连接你的 GitHub 仓库
-4. 设置环境变量 `MONGODB_URI`
-5. 部署
+1. Push the project to GitHub
+2. Visit [vercel.com](https://vercel.com)
+3. Connect your GitHub repository
+4. Set the `MONGODB_URI` environment variable
+5. Deploy
 
-### 其他平台
+### Other Platforms
 
-支持任何支持 Node.js 的平台（Render、Railway、Heroku 等）
+Any Node.js-compatible platform (Render, Railway, Heroku, etc.) is supported.
 
-## 更新项目信息
+## Updating Project Information
 
-### 添加项目图片
+### Adding Project Images
 
-在每个项目的记录中更新 `image` 字段为图片 URL。
+Update the `image` field in each project record with an image URL.
 
-可以通过以下方式：
+You can do this via:
 
-1. **API 调用**
+1. **API call**
 ```bash
 curl -X PUT http://localhost:3000/api/projects/01 \
   -H "Content-Type: application/json" \
   -d '{"image":"https://example.com/image.jpg"}'
 ```
 
-2. **后台管理页面**（可选）
-添加管理后台来管理项目
+2. **Admin dashboard** (optional)
+Build a backend admin panel to manage projects.
 
-3. **数据库直接修改**
-连接到 MongoDB 直接编辑记录
+3. **Direct database edit**
+Connect to MongoDB and edit records directly.
 
-### 修改项目内容
+### Editing Project Content
 
-同样可以通过 API 或数据库修改：
-- 项目标题
-- 描述
-- 内容
-- 标签
-- 分类
+Same options apply for:
+- Project title
+- Description
+- Content
+- Tags
+- Category
 
-## 数据库字段说明
+## Database Schema
 
 ```typescript
 {
-  id: string;              // 项目编号（01-07）
-  title: string;           // 项目名称
-  description: string;     // 简短描述
-  category: string;        // 项目分类
-  year: string;           // 年份范围
-  image: string;          // 封面图片 URL
-  content: string;        // 详细内容（支持 Markdown）
-  tags: string[];         // 项目标签
-  createdAt: Date;        // 创建时间
-  updatedAt: Date;        // 更新时间
+  id: string;              // Project number (01-07)
+  title: string;           // Project name
+  description: string;     // Short description
+  category: string;        // Project category
+  year: string;            // Year range
+  image: string;           // Cover image URL
+  content: string;         // Detailed content (Markdown supported)
+  tags: string[];          // Project tags
+  createdAt: Date;         // Created timestamp
+  updatedAt: Date;         // Updated timestamp
 }
 ```
 
-## 项目列表
+## Project List
 
-1. RESONANCE THROUGH MOTION - 清华大学论文展览设计
-2. COSMIC ARENA - 推测性设计项目
-3. A MOONLIT NIGHT ON THE SPRING RIVER - 装置艺术呈现
-4. MOBIUS STRIP OF AGRICULTURAL LIFE - 商业展览展示
-5. SILVER SPATIAL NAVIGATION SUPPORT - 使用者研究调查
-6. JADE RABBIT ON THE RUN - 增强现实作品
-7. VISION THERAPY GAMES - 互动游戏开发
+1. RESONANCE THROUGH MOTION — Tsinghua University thesis exhibition design
+2. COSMIC ARENA — Speculative design project
+3. A MOONLIT NIGHT ON THE SPRING RIVER — Installation art presentation
+4. MOBIUS STRIP OF AGRICULTURAL LIFE — Commercial exhibition showcase
+5. SILVER SPATIAL NAVIGATION SUPPORT — User research investigation
+6. JADE RABBIT ON THE RUN — Augmented reality work
+7. VISION THERAPY GAMES — Interactive game development
 
-## 技术栈
+## Tech Stack
 
-- **前端框架**：Next.js 16.2.4
-- **UI 库**：React 19.2.4
-- **样式**：Tailwind CSS 4
-- **数据库**：MongoDB
-- **ORM**：Mongoose
-- **语言**：TypeScript
+- **Framework**: Next.js 16.2.4
+- **UI**: React 19.2.4
+- **Styling**: Tailwind CSS 4
+- **Database**: MongoDB
+- **ORM**: Mongoose
+- **Language**: TypeScript
 
-## 常见问题
+## Troubleshooting
 
-### MongoDB 连接失败
+### MongoDB Connection Failed
 
-1. 确保 MongoDB 服务运行中
-2. 检查 `MONGODB_URI` 环境变量
-3. 验证网络连接和防火墙设置
+1. Make sure the MongoDB service is running
+2. Check the `MONGODB_URI` environment variable
+3. Verify network connectivity and firewall settings
 
-### 种子脚本失败
+### Seed Script Failed
 
-1. 确保 MongoDB 正在运行
-2. 清除旧数据：`mongo --eval "db.projects.deleteMany({})"`
-3. 重新运行 `npm run seed`
+1. Ensure MongoDB is running
+2. Clear old data: `mongo --eval "db.projects.deleteMany({})"`
+3. Re-run `npm run seed`
 
-### 样式加载失败
+### Styles Not Loading
 
-清除缓存并重新构建：
+Clear cache and rebuild:
 ```bash
 rm -rf .next
 npm run dev
 ```
 
-## 下一步
+## Next Steps
 
-1. 添加项目图片 URL
-2. 更新 About 页面内容
-3. 添加联系方式信息
-4. 部署到 Vercel 或其他平台
-5. 自定义样式和主题
+1. Add project image URLs
+2. Update About page content
+3. Add contact information
+4. Deploy to Vercel or another platform
+5. Customize styling and theme
 
-## 许可证
+## License
 
 MIT

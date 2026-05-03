@@ -3,97 +3,123 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { IProject } from '@/lib/models/Project';
+import { Project } from '@/lib/filedb';
 
 export default function ProjectDetail() {
   const params = useParams();
   const id = params.id as string;
-  const [project, setProject] = useState<IProject | null>(null);
+  const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchProject();
-  }, [id]);
-
-  const fetchProject = async () => {
-    try {
-      const res = await fetch(`/api/projects/${id}`);
-      if (res.ok) {
-        const data = await res.json();
+    fetch(`/api/projects/${id}`)
+      .then((res) => res.json())
+      .then((data) => {
         setProject(data);
-      }
-    } catch (error) {
-      console.error('Failed to fetch project:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, [id]);
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <p className="text-slate-300">Loading...</p>
+      <div className="min-h-screen bg-[#f5f3ef] flex items-center justify-center">
+        <p className="text-zinc-500">Loading...</p>
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <p className="text-slate-300">Project not found</p>
+      <div className="min-h-screen bg-[#f5f3ef] flex items-center justify-center">
+        <p className="text-zinc-500">Project not found</p>
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800">
-      {/* Header */}
-      <header className="border-b border-slate-700 bg-slate-900/50 backdrop-blur">
-        <nav className="mx-auto max-w-4xl px-6 py-8">
-          <Link href="/" className="text-slate-300 hover:text-white transition">
-            ← Back to Projects
+    <main className="min-h-screen bg-[#f5f3ef] text-zinc-900">
+      {/* Top Navigation */}
+      <header className="px-12 py-8">
+        <nav className="mx-auto max-w-[1400px] flex justify-between items-center">
+          <Link href="/" className="text-sm font-semibold tracking-wider">
+            QIANYU YANG
           </Link>
+          <div className="flex gap-12 text-sm tracking-wider">
+            <Link href="/" className="hover:opacity-60 transition">
+              PROJECTS
+            </Link>
+            <Link href="/about" className="hover:opacity-60 transition">
+              ABOUT
+            </Link>
+            <a
+              href="https://1drv.ms/b/c/e2a5ef010afefeb7/IQDsUo5-mUPYTpLStbA5BEslAaCGfHtH_BkUGvYdEqZ3NEk?e=Eg4xzm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:opacity-60 transition"
+            >
+              RESUME
+            </a>
+          </div>
         </nav>
       </header>
 
       {/* Content */}
-      <section className="mx-auto max-w-4xl px-6 py-12">
-        <h1 className="text-5xl font-bold text-white mb-4">{project.title}</h1>
-        <p className="text-xl text-slate-400 mb-2">{project.year}</p>
-        <p className="text-lg text-slate-300 mb-8">{project.category}</p>
+      <section className="px-12 py-16">
+        <div className="mx-auto max-w-5xl">
+          <Link href="/" className="inline-block text-sm text-zinc-500 hover:text-zinc-900 mb-12 transition">
+            ← Back to projects
+          </Link>
 
-        {project.image && (
-          <div className="mb-12 overflow-hidden rounded-lg bg-slate-700 aspect-video">
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover"
-            />
+          <div className="mb-12">
+            <p className="text-sm text-zinc-500 mb-4 tracking-wider">
+              {project.id} · {project.year}
+            </p>
+            <h1 className="font-serif text-5xl md:text-6xl leading-tight mb-6">
+              {project.title}
+            </h1>
+            <p className="text-lg text-zinc-600">{project.category}</p>
           </div>
-        )}
 
-        <div className="prose prose-invert max-w-none mb-12">
-          <p className="text-lg text-slate-300 leading-relaxed">{project.description}</p>
+          <div className="aspect-[16/9] overflow-hidden rounded-lg bg-zinc-200 mb-16">
+            {project.image ? (
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-zinc-400">
+                [ Cover Image Placeholder ]
+              </div>
+            )}
+          </div>
+
+          <div className="max-w-2xl">
+            <p className="text-lg leading-relaxed text-zinc-700 mb-8">
+              {project.description}
+            </p>
+
+            {project.content && (
+              <p className="text-base leading-relaxed text-zinc-600 whitespace-pre-wrap mb-12">
+                {project.content}
+              </p>
+            )}
+
+            {project.tags && project.tags.length > 0 && (
+              <div className="flex gap-2 flex-wrap pt-8 border-t border-zinc-300">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 bg-zinc-200 text-zinc-700 rounded-full text-xs tracking-wider"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-
-        {project.content && (
-          <div className="mb-12 text-slate-300 whitespace-pre-wrap">
-            {project.content}
-          </div>
-        )}
-
-        {project.tags && project.tags.length > 0 && (
-          <div className="flex gap-2 flex-wrap">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 bg-slate-700 text-slate-300 rounded-full text-sm"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
       </section>
     </main>
   );
