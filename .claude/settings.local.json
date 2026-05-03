@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_in_Chrome__switch_browser",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --no-git --import-alias '@/*' --skip-install)",
+      "Bash(cd /tmp)",
+      "Bash(npx create-next-app@latest portfolio-app --typescript --tailwind --eslint --no-git --import-alias '@/*' --skip-install)",
+      "Bash(cp -r /tmp/portfolio-app/* .)",
+      "Bash(rm -rf /tmp/portfolio-app)",
+      "Bash(grep -E \"\\\\.\\(ts|tsx|json\\)$\")",
+      "WebFetch(domain:qianyuyangportfolio.framer.website)",
+      "PowerShell(Get-Command mongod -ErrorAction SilentlyContinue)"
+    ]
+  }
+}
