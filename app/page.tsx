@@ -86,6 +86,9 @@ export default function Home() {
                 <p className="text-sm font-medium tracking-wide">
                   {project.id} {project.title}
                 </p>
+                <p className="text-xs text-zinc-500 mt-1">
+                  {project.category}
+                </p>
               </Link>
             ))}
           </div>
