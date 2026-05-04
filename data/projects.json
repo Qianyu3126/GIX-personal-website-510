@@ -5,7 +5,7 @@
     "description": "Tsinghua University thesis exhibition design",
     "category": "Exhibition Design / Thesis",
     "year": "'23 - Present",
-    "image": "",
+    "image": "/images/01.png",
     "content": "An exhibition project exploring the relationship between resonance and motion. The design translates the core ideas of the thesis into a spatial experience.",
     "tags": ["Exhibition", "Thesis", "Design"]
   },
@@ -15,7 +15,7 @@
     "description": "Speculative design project",
     "category": "Exhibition Design",
     "year": "'23 - Present",
-    "image": "",
+    "image": "/images/02.png",
     "content": "Cosmic Arena is a speculative design project that explores possibilities of the future.",
     "tags": ["Exhibition", "Speculative Design"]
   },
@@ -25,7 +25,7 @@
     "description": "Installation art presentation",
     "category": "Installation Design",
     "year": "'23 - Present",
-    "image": "",
+    "image": "/images/03.png",
     "content": "An immersive installation inspired by classical Chinese poetry.",
     "tags": ["Installation", "Art"]
   },
@@ -35,7 +35,7 @@
     "description": "Commercial exhibition showcase",
     "category": "Commercial Exhibition Design",
     "year": "'23 - Present",
-    "image": "",
+    "image": "/images/04.png",
     "content": "A Mobius-strip-shaped exhibition exploring the cyclical nature of agricultural life.",
     "tags": ["Exhibition", "Commercial"]
   },
@@ -45,7 +45,7 @@
     "description": "User research investigation",
     "category": "User Research",
     "year": "'23 - Present",
-    "image": "",
+    "image": "/images/05.png",
     "content": "A user research project on spatial navigation, focused on the needs of older adults.",
     "tags": ["Research", "Design"]
   },
@@ -55,7 +55,7 @@
     "description": "Augmented reality work",
     "category": "Graphic Design / AR",
     "year": "'23 - Present",
-    "image": "",
+    "image": "/images/06.png",
     "content": "An AR interaction design project that integrates traditional cultural elements.",
     "tags": ["AR", "Graphic Design"]
   },
@@ -65,7 +65,7 @@
     "description": "Interactive game development",
     "category": "Game Design",
     "year": "'23 - Present",
-    "image": "",
+    "image": "/images/07.png",
     "content": "Therapeutic game design supporting visual rehabilitation.",
     "tags": ["Game", "Interaction"]
   }
