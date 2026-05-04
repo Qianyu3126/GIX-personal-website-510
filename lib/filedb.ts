@@ -12,12 +12,14 @@ if (!fs.existsSync(DATA_DIR)) {
 export interface Project {
   id: string;
   title: string;
+  displayTitle?: string;
   description: string;
   category: string;
   year: string;
   image?: string;
   content?: string;
   tags?: string[];
+  details?: Record<string, string>;
 }
 
 export async function getAllProjects(): Promise<Project[]> {

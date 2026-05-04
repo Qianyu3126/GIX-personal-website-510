@@ -64,61 +64,42 @@ export default function ProjectDetail() {
         </nav>
       </header>
 
-      {/* Content */}
-      <section className="px-12 py-16">
-        <div className="mx-auto max-w-5xl">
-          <Link href="/" className="inline-block text-sm text-zinc-500 hover:text-zinc-900 mb-12 transition">
+      {/* Project Detail */}
+      <section className="px-12 py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          {/* Title */}
+          <h1 className="font-serif text-5xl md:text-6xl leading-tight mb-6 text-zinc-900">
+            {project.displayTitle || project.title}
+          </h1>
+
+          {/* Author */}
+          <p className="text-lg mb-20 text-zinc-900">Qianyu Yang</p>
+
+          {/* Metadata Sections */}
+          {project.details && (
+            <div className="space-y-16">
+              {Object.entries(project.details).map(([label, value]) => (
+                <div key={label}>
+                  <p className="text-sm tracking-[0.2em] text-zinc-500 mb-3">
+                    | {label} |
+                  </p>
+                  <p className="text-base text-zinc-700">{value}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Back Link */}
+      <section className="px-12 pb-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <Link
+            href="/"
+            className="text-sm text-zinc-500 hover:text-zinc-900 transition tracking-wider"
+          >
             ← Back to projects
           </Link>
-
-          <div className="mb-12">
-            <p className="text-sm text-zinc-500 mb-4 tracking-wider">
-              {project.id} · {project.year}
-            </p>
-            <h1 className="font-serif text-5xl md:text-6xl leading-tight mb-6">
-              {project.title}
-            </h1>
-            <p className="text-lg text-zinc-600">{project.category}</p>
-          </div>
-
-          <div className="aspect-[16/9] overflow-hidden rounded-lg bg-zinc-200 mb-16">
-            {project.image ? (
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-zinc-400">
-                [ Cover Image Placeholder ]
-              </div>
-            )}
-          </div>
-
-          <div className="max-w-2xl">
-            <p className="text-lg leading-relaxed text-zinc-700 mb-8">
-              {project.description}
-            </p>
-
-            {project.content && (
-              <p className="text-base leading-relaxed text-zinc-600 whitespace-pre-wrap mb-12">
-                {project.content}
-              </p>
-            )}
-
-            {project.tags && project.tags.length > 0 && (
-              <div className="flex gap-2 flex-wrap pt-8 border-t border-zinc-300">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 bg-zinc-200 text-zinc-700 rounded-full text-xs tracking-wider"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
         </div>
       </section>
     </main>

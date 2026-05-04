@@ -2,71 +2,104 @@
   {
     "id": "01",
     "title": "RESONANCE THROUGH MOTION",
+    "displayTitle": "Resonance through Motion",
     "description": "Tsinghua University thesis exhibition design",
-    "category": "Exhibition Design / Thesis",
+    "category": "Speculative Design | Exhibition Design",
     "year": "'23 - Present",
     "image": "/images/01.png",
-    "content": "An exhibition project exploring the relationship between resonance and motion. The design translates the core ideas of the thesis into a spatial experience.",
-    "tags": ["Exhibition", "Thesis", "Design"]
+    "details": {
+      "TIMELINE": "Tsinghua University | Thesis Project | Spring 2025",
+      "ADVISOR": "Luoqi Chen",
+      "CATEGORY": "Speculative Design | Exhibition Design",
+      "EXHIBITION": "Tsinghua University Art Museum Summer 2025"
+    }
   },
   {
     "id": "02",
     "title": "COSMIC ARENA",
+    "displayTitle": "Cosmic Arena",
     "description": "Speculative design project",
-    "category": "Exhibition Design",
+    "category": "Speculative Design | Exhibition Design",
     "year": "'23 - Present",
     "image": "/images/02.png",
-    "content": "Cosmic Arena is a speculative design project that explores possibilities of the future.",
-    "tags": ["Exhibition", "Speculative Design"]
+    "details": {
+      "TIMELINE": "Tsinghua University | Individual Academic Work | Autumn 2024",
+      "ADVISOR": "Luoqi Chen",
+      "CATEGORY": "Speculative Design | Exhibition Design"
+    }
   },
   {
     "id": "03",
     "title": "A MOONLIT NIGHT ON THE SPRING RIVER",
+    "displayTitle": "A Moonlit Night on the Spring River",
     "description": "Installation art presentation",
     "category": "Installation Design",
     "year": "'23 - Present",
     "image": "/images/03.png",
-    "content": "An immersive installation inspired by classical Chinese poetry.",
-    "tags": ["Installation", "Art"]
+    "details": {
+      "TIMELINE": "Tsinghua University | Team Academic Work | Spring 2023",
+      "ADVISOR": "Luoqi Chen, Yang Yan",
+      "CATEGORY": "Installation Design",
+      "HONOR": "First Prize | National Digital Simulation & Art Design Competition (Undergraduate Group)"
+    }
   },
   {
     "id": "04",
     "title": "MOBIUS STRIP OF AGRICULTURAL LIFE",
+    "displayTitle": "Mobius Strip of Agricultural Life",
     "description": "Commercial exhibition showcase",
-    "category": "Commercial Exhibition Design",
+    "category": "Exhibition Design",
     "year": "'23 - Present",
     "image": "/images/04.png",
-    "content": "A Mobius-strip-shaped exhibition exploring the cyclical nature of agricultural life.",
-    "tags": ["Exhibition", "Commercial"]
+    "details": {
+      "TIMELINE": "Tsinghua University | Team Academic Work | Spring 2024",
+      "ADVISOR": "Yanyang Zhou",
+      "CATEGORY": "Exhibition Design",
+      "ROLES": "Concept Design, Business Research, Part of Script, Part of Design and Fabrication"
+    }
   },
   {
     "id": "05",
     "title": "SILVER SPATIAL NAVIGATION SUPPORT",
+    "displayTitle": "Silver Spatial Navigation Support",
     "description": "User research investigation",
     "category": "User Research",
     "year": "'23 - Present",
     "image": "/images/05.png",
-    "content": "A user research project on spatial navigation, focused on the needs of older adults.",
-    "tags": ["Research", "Design"]
+    "details": {
+      "TIMELINE": "The Future Laboratory, Tsinghua University | Internship Project | Spring 2024",
+      "ADVISOR": "Minghui Liu",
+      "CATEGORY": "User Research",
+      "ROLES": "Research Assistant, User Interview, Site Research"
+    }
   },
   {
     "id": "06",
     "title": "JADE RABBIT ON THE RUN",
+    "displayTitle": "Jade Rabbit on the Run",
     "description": "Augmented reality work",
-    "category": "Graphic Design / AR",
+    "category": "AR | Graphic Design",
     "year": "'23 - Present",
     "image": "/images/06.png",
-    "content": "An AR interaction design project that integrates traditional cultural elements.",
-    "tags": ["AR", "Graphic Design"]
+    "details": {
+      "TIMELINE": "Tsinghua University | Group Academic Project | Spring 2024",
+      "ADVISOR": "Yanyang Zhou",
+      "CATEGORY": "AR | Graphic Design",
+      "ROLES": "Concept Design, Modeling and Rendering of Jade Rabbit, Drawing of Auspicious Mid-Autumn"
+    }
   },
   {
     "id": "07",
     "title": "VISION THERAPY GAMES",
+    "displayTitle": "Vision Therapy Games for Children",
     "description": "Interactive game development",
     "category": "Game Design",
     "year": "'23 - Present",
     "image": "/images/07.png",
-    "content": "Therapeutic game design supporting visual rehabilitation.",
-    "tags": ["Game", "Interaction"]
+    "details": {
+      "TIMELINE": "Airdoc | Internship Project | Summer 2024",
+      "CATEGORY": "Game Design",
+      "ORGANIZATION": "Airdoc"
+    }
   }
 ]
