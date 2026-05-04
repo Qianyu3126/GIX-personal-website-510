@@ -1,8 +1,6 @@
 # Qianyu Yang — Portfolio
 
-A personal portfolio website built with Next.js, React, and Tailwind CSS. Code version of a previously Framer-built site.
-
-**Live site:** https://qianyuyangportfolio.framer.website (original Framer version)
+A personal portfolio website built with Next.js, React, and Tailwind CSS.
 
 ---
 
